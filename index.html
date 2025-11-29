@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offline PDF App</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <h1>Offline PDF Example</h1>
+  <a href="pdfs/404.pdf" target="_blank">Open PDF</a>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+          navigator.serviceWorker.register('js/service-worker.js')
+          .then(reg => console.log('Service Worker registered.', reg))
+          .catch(err => console.log('Service Worker failed:', err));
+      });
+  }
+  </script>
+</body>
+</html>
